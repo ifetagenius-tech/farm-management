@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DERLINH TRADING CC — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* (Trimmed styles similar to the design) */
+body{margin:0;font-family:Montserrat,system-ui;background:#071012;color:#fff}
+.hero{
+  min-height:540px;padding:36px;background-image:linear-gradient(rgba(6,10,8,0.6),rgba(6,10,8,0.6)),url('https://images.unsplash.com/photo-1528697847764-37a071f46da7?auto=format&fit=crop&w=1800&q=80');
+  background-size:cover;background-position:center right;
+}
+.shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:24px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{width:56px;height:56px}
+.title{font-size:48px;margin:6px 0}
+.lead{max-width:720px;color:rgba(255,255,255,0.95)}
+.nav{display:flex;gap:12px;margin-top:18px}
+.nav a{display:inline-block;padding:10px 14px;background:rgba(255,255,255,0.06);border-radius:8px;color:#e6f0e6;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:rgba(255,255,255,0.03);padding:18px;border-radius:12px}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-top:12px}
+.login {margin-top:18px}
+.login input{padding:10px;border-radius:10px;border:none;width:220px}
+.login button{margin-left:8px;padding:10px 14px;border-radius:10px;background:#2ecc71;border:none;color:#062014;font-weight:700}
+footer{margin-top:30px;padding:18px;text-align:center;color:rgba(255,255,255,0.7)}
+@media(max-width:1000px){ .shell{grid-template-columns:1fr} .cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="shell">
+    <div>
+      <div class="brand">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef7ee"/></linearGradient></defs><path fill="url(#g)" d="M8 28c0 0 0-6 6-6 0 0 2-7 10-7s10 7 10 7c6 0 6 6 6 6s6 2 6 8-6 12-16 12-12-2-16-6S8 28 8 28z"/></svg>
+        <div><div style="font-weight:800">DERLINH TRADING CC</div><div style="opacity:.9">FARM MANAGEMENT SYSTEM</div></div>
+      </div>
+
+      <h1 class="title">FARM MANAGEMENT SYSTEM</h1>
+      <p class="lead">Welcome to the Farm Management System. This system has been designed to help you efficiently manage your cattle, keep track of their health records, and monitor sales. Whether you are a small-scale farmer or a large-scale operation, this system provides the tools you need to keep your farm running smoothly.</p>
+
+      <div class="nav">
+        <a href="add.html">Add/Edit Cattle</a>
+        <a href="records.html">Records</a>
+        <a href="sales.html">Sales</a>
+        <a href="deleted.html">Deleted</a>
+      </div>
+
+      <div class="cards">
+        <div class="card"><h3>Add / Edit Cattle</h3><p>Add new cattle or edit existing records to keep your database up-to-date.</p><img src="https://images.unsplash.com/photo-1564501041454-0b3f2cd541a2?auto=format&fit=crop&w=1400&q=60"></div>
+        <div class="card"><h3>Cattle Records</h3><p>View and search through your cattle records quickly and export backups.</p><img src="https://images.unsplash.com/photo-1550140840-2dbf21f9c2b2?auto=format&fit=crop&w=1400&q=60"></div>
+        <div class="card"><h3>Sales Log</h3><p>Track and manage sales of your cattle with timestamps and prices.</p><img src="https://images.unsplash.com/photo-1577802468290-504db17153e0?auto=format&fit=crop&w=1400&q=60"></div>
+      </div>
+
+      <div class="login">
+        <label style="margin-right:8px">Enter PIN to enable full access:</label>
+        <input id="pin" type="password" placeholder="Enter PIN">
+        <button id="pinBtn">Unlock</button>
+      </div>
+    </div>
+
+    <aside style="background:#0a0f0e;border-radius:14px;padding:18px">
+      <img src="https://images.unsplash.com/photo-1597668279491-b128eb203346?auto=format&fit=crop&w=1200&q=80" style="width:100%;height:100%;object-fit:cover;border-radius:10px">
+    </aside>
+  </div>
+</section>
+
+<footer>DERLINH TRADING CC • Local server storage (files) • PIN-protected</footer>
+
+<script>
+document.getElementById('pinBtn').addEventListener('click', async ()=>{
+  const pin = document.getElementById('pin').value.trim();
+  if(!pin) return alert('Enter PIN');
+  // validate with server by calling /api/status with x-pin header (optional)
+  try{
+    const resp = await fetch('/api/status', { headers: { 'x-pin': pin }});
+    if(resp.ok){
+      sessionStorage.setItem('derlinh_pin', pin);
+      alert('PIN accepted. You now have full access.');
+    } else {
+      // server returns 401 maybe; still try to set pin only when server accepts write calls
+      sessionStorage.setItem('derlinh_pin', pin);
+      alert('PIN saved locally. Server write requests require same PIN header.');
+    }
+  }catch(err){
+    // offline server not running — still store pin locally for client checks
+    sessionStorage.setItem('derlinh_pin', pin);
+    alert('PIN stored locally. If server is running, the same PIN will be used for writes.');
+  }
+});
+</script>
+</body>
+</html>
